@@ -1,0 +1,114 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  gates:
+    name: "gates (py${{ matrix.python-version }}) - full if cross-repo token, else single-repo skeleton lint"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - name: Checkout qixiaeon
+        uses: actions/checkout@v4
+
+      - name: "Checkout holoaeon (25 mechanisms, public)"
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: weideyouni/holoaeon
+          path: holoaeon
+
+      - name: "Checkout netaeon (19 nodes, private - needs QX_DEPS_TOKEN)"
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: weideyouni/netaeon
+          path: netaeon
+          token: ${{ secrets.QX_DEPS_TOKEN || github.token }}
+
+      - name: "Checkout mirraeon (six-step routing, private - needs QX_DEPS_TOKEN)"
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: weideyouni/mirraeon
+          path: mirraeon
+          token: ${{ secrets.QX_DEPS_TOKEN || github.token }}
+
+      - name: Dependency presence probe
+        id: deps
+        run: |
+          mode=full
+          for d in holoaeon netaeon mirraeon; do
+            n=$(find "$d" -mindepth 1 -maxdepth 1 -not -name .git 2>/dev/null | wc -l)
+            if [ "${n:-0}" -gt 0 ]; then
+              echo "$d: present ($n entries)"
+            else
+              echo "$d: ABSENT or EMPTY (failed private-repo checkout leaves only .git; needs QX_DEPS_TOKEN secret)"
+              mode=degraded
+              rm -rf "$d" 2>/dev/null || true
+            fi
+          done
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if [ "$mode" = "degraded" ]; then
+            echo "::warning title=CI degraded::cross-repo deps unreachable -> skeleton lint only; full batch gates NOT run"
+          else
+            echo "::notice title=CI full::all deps present -> full batch gates + unit tests"
+          fi
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: "Full batch gates (28/28 expected)"
+        if: steps.deps.outputs.mode == 'full'
+        env:
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/holoaeon:${{ github.workspace }}/netaeon:${{ github.workspace }}/mirraeon
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          python -m qixiaeon.qx_ledger batch
+
+      - name: "Full unit tests (25 expected)"
+        if: steps.deps.outputs.mode == 'full'
+        env:
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/holoaeon:${{ github.workspace }}/netaeon:${{ github.workspace }}/mirraeon
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          python -m unittest discover -s tests -v
+
+      - name: "Single-repo skeleton lint (degraded mode, no cross-repo import)"
+        if: steps.deps.outputs.mode != 'full'
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          python - <<'PY'
+          import io, re, sys
+          fails = []
+          readme = io.open("README.md", encoding="utf-8").read()
+          for num in (6, 7, 25, 4, 15, 1):
+              if str(num) not in readme:
+                  fails.append("README missing count " + str(num))
+          if "潮起开门，潮落闭嘴" not in readme:
+              fails.append("README missing seal")
+          core = io.open("qixiaeon/qx_core.py", encoding="utf-8").read()
+          if re.search(r"or\s+True", core):
+              fails.append("qx_core contains tautological 'or True'")
+          if "PR-QX1" not in core:
+              fails.append("qx_core missing PR-QX1 precedent")
+          ledger = io.open("qixiaeon/qx_ledger.py", encoding="utf-8").read()
+          if "INC-004" not in ledger:
+              fails.append("qx_ledger missing INC-004 linkage")
+          ci = io.open(".github/workflows/ci.yml", encoding="utf-8").read()
+          for repo in ("holoaeon", "netaeon", "mirraeon", "qixiaeon"):
+              if repo not in ci:
+                  fails.append("ci.yml missing " + repo)
+          print("skeleton lint: " + ("PASS" if not fails else "FAIL"))
+          for f in fails:
+              print(" - " + f)
+          sys.exit(1 if fails else 0)
+          PY

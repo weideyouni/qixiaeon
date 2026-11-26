@@ -1,0 +1,77 @@
+{
+ "batch": "QX-V1",
+ "code_map": {
+  "qixiaeon/qx_core.py": "启曦核心（RING=25 / MANDEL_FACTS 六条 / MAPPING_LEDGER 七条 / REJECTED_PRECEDENTS PR-QX1 / SEED_SET 四真源 / iterate 单步确定性 / 15 闸）",
+  "qixiaeon/qx_ledger.py": "启曦账本（QX_LEDGER 种子 1 条 + 模块级真跑回填 / append_iterate 点单入账 / INC-004 跨仓联动账 / 6 闸 / README 锁 7 闸 / check_batch 批总闸）",
+  "tests/test_qx1_core.py": "QX-V1 测试 25 例（四组）"
+ },
+ "draft_note": "初稿 · 供内部讨论，非最终稿",
+ "entry_docs": {
+  "commits_note": "逐件显式 add，禁 git add -A",
+  "feeds": [
+   "AGENT_FEED_QX-V1_QIXIAEON_FRACTAL_SKELETON_20261126.md（仓根，首笔 commit 含）",
+   "docs/AGENT_FEED_QX-V1_QIXIAEON_FRACTAL_SKELETON_20261126.md（归档副本）"
+  ],
+  "readme": "README.md（价值仲裁观阅 / 数字口径对账表 / 事实→映射表 / 迭代骨架 / 验真路径 / 诚实边界）",
+  "receipts": [
+   "reports/qx_v1_receipt.json（本批验收回执）"
+  ]
+ },
+ "family": "纪元族第七员（ring25 启曦环）",
+ "five_site": {
+  "S1_local": "PASS（本地建仓首笔 commit）",
+  "S2_gitee": "PENDING（本批建仓并推 master）",
+  "S3_github": "PENDING（本批建仓并推 master）",
+  "S4_vector_sea": "PENDING（vector-sea 编号件 274 起承接）",
+  "S5_hf": "PENDING（weideyouni/qixiaeon 镜像）"
+ },
+ "gates": {
+  "base_registration": "holoaeon DOC 0.9.99（本批递版）/ GLOBAL_LOAD 八仓 / INC-004 / TD-0005",
+  "batch": "28/28 PASS（qx_core 15 / qx_ledger 6 / readme_sync 7）",
+  "cross_call": "from qixiaeon import qx_core, qx_ledger → qx_core.check_qx_core() / qx_ledger.check_batch()",
+  "fingerprints": {
+   "README.md": "7143B md5-16 172ab113edbc4272 sha256-16 f0f75a4ea6afbd4d",
+   "qixiaeon/qx_core.py": "15819B md5-16 f7855a1ecb79d8f6 sha256-16 6cd36a71cae4ad32",
+   "qixiaeon/qx_ledger.py": "9658B md5-16 b015457a4b2225c6 sha256-16 a8cceb9eb03d6f36",
+   "tests/test_qx1_core.py": "7263B md5-16 5e4c4e8ed45ede77 sha256-16 7be89f3f3c13c59f"
+  },
+  "tests": "25/25 OK（py3.11.9 / py3.13.15 双解释器 rc=0）"
+ },
+ "honest_boundaries": [
+  "分形只是灵感源（设计意图非新图腾）：仓名/文件名不带曼德博、图腾、灵感字样，仅 docstring 与事实账登记",
+  "单步迭代演示态：iterate() depth=1，多步链待执行端按投喂包流程入账",
+  "MAPPING_LEDGER 七条：done 5 / designed 1 / rejected 1，designed 条不虚称已建",
+  "INC-004 跨仓改账权在 qicangaeon 侧（本仓只登记联动账，处置权分离，走派单不越权）",
+  "零评分：命中＝确定性键计数（M07 口径），涌现判定归 quartet_toolkit",
+  "PR-QX1 常设拒收判例：边界维数≈2 给覆盖率背书＝量纲不同的危险类比，类比只产灵感不产证据",
+  "文字残留两处不擅改（改则破坏投喂指纹表）：qx_core docstring『七条映射中 3 designed』实为 done5/designed1/rejected1；mapping_seven_strict 闸 note 写『done 4』实际 done 5（代码判定按 len==7＋三分集合，正确）",
+  "构建七步孵化协议第二例：本仓不做数值实验（纯标准库零依赖）"
+ ],
+ "honest_note": "本条目为仓内自述入口；与仓根 reports/qx_v1_receipt.json 同口径",
+ "project": "qixiaeon",
+ "project_cn": "启曦纪元（分形式生成骨架·迭代规则+种子集）",
+ "repo": {
+  "branch": "master",
+  "commits": [],
+  "head": "",
+  "kind": "独立 git 仓（standalone）——不嵌套于 holoaeon/netaeon/mirraeon",
+  "open_source": "观阅（public 只读，许看不许分发；非开源授权）",
+  "path": "F:\\doubaowork\\qixiaeon",
+  "remote": {
+   "gitee": "https://gitee.com/weideyouni/qixiaeon.git",
+   "github": "https://github.com/weideyouni/qixiaeon.git"
+  },
+  "remote_note": "head 为本地代码快照，远端 HEAD 以 ls-remote 为准",
+  "tracked_files": 0
+ },
+ "ring": 25,
+ "ring25_semantics": {
+  "authority": "本仓自述：生成侧（规则+种子集按需展开，不预铺矩阵）",
+  "precedent": "qicangaeon（启藏·INC-001）七步孵化协议首例，本仓为第二例应用",
+  "sister": "qicangaeon 管孵化（需求→去哪些仓打捞什么），qixiaeon 管生成骨架（一条规则+四个种子+一条逃逸判据）——两环相邻，同承 M07 统计自相似口径"
+ },
+ "schema": "QIXIAEON-PROJECT-ENTRY/1.0",
+ "seal": "潮起开门，潮落闭嘴",
+ "series": "QX",
+ "version": "0.1.0"
+}

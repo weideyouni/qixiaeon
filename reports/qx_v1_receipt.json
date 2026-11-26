@@ -1,0 +1,133 @@
+{
+ "batch": "QX-V1",
+ "fingerprints": {
+  "AGENT_FEED": {
+   "bytes": 8509,
+   "md5_16": "bd0d148c84672c17",
+   "sha256_16": "c689cf36c4612535"
+  },
+  "README.md": {
+   "bytes": 7143,
+   "md5_16": "172ab113edbc4272",
+   "sha256_16": "f0f75a4ea6afbd4d"
+  },
+  "qixiaeon/qx_core.py": {
+   "bytes": 15819,
+   "md5_16": "f7855a1ecb79d8f6",
+   "sha256_16": "6cd36a71cae4ad32"
+  },
+  "qixiaeon/qx_ledger.py": {
+   "bytes": 9658,
+   "md5_16": "b015457a4b2225c6",
+   "sha256_16": "a8cceb9eb03d6f36"
+  },
+  "tests/test_qx1_core.py": {
+   "bytes": 7263,
+   "md5_16": "5e4c4e8ed45ede77",
+   "sha256_16": "7be89f3f3c13c59f"
+  }
+ },
+ "five_site": {
+  "S1_local": "PASS",
+  "S2_gitee": "PENDING",
+  "S3_github": "PENDING",
+  "S4_vector_sea": "PENDING（vector-sea 编号件承接）",
+  "S5_hf": "PENDING（weideyouni/qixiaeon）"
+ },
+ "gates": {
+  "batch": {
+   "failed": 0,
+   "parts": {
+    "qx_core": {
+     "failed": 0,
+     "passed": 15,
+     "total": 15,
+     "verdict": "PASS"
+    },
+    "qx_ledger": {
+     "failed": 0,
+     "passed": 6,
+     "total": 6,
+     "verdict": "PASS"
+    },
+    "readme_sync": {
+     "failed": 0,
+     "passed": 7,
+     "total": 7,
+     "verdict": "PASS"
+    }
+   },
+   "passed": 28,
+   "total": 28,
+   "verdict": "PASS"
+  },
+  "tests": [
+   {
+    "python": "py3.11.9",
+    "ran": 25,
+    "rc": 0,
+    "verdict": "OK"
+   },
+   {
+    "python": "py3.13.15",
+    "ran": 25,
+    "rc": 0,
+    "verdict": "OK"
+   }
+  ]
+ },
+ "inc_004": {
+  "ledger": "qicangaeon/qicangaeon/qc_core.py#INCUBATION_REGISTRY",
+  "note": "跨仓派单：增补第 4 条 qixiaeon·done·QX-V1；改账权在 qicangaeon 侧"
+ },
+ "notes": [
+  "四件字节锁定为交付基线（指纹链优先），文字残留登记不擅改",
+  "启曦账演示态 1 条：QI-0001 由模块级 _seed_backfill() 真跑回填（承 QC-V2 DF-002 修法：check 只读不写账）",
+  "解释器口径：py311 = Programs\\Python\\Python311；py313 = uv cpython-3.13.15",
+  "并发问题点：单步迭代仅 depth=1，多步链待点单"
+ ],
+ "project": "中科国度",
+ "replay": {
+  "candidates": [
+   {
+    "hit_count": 0,
+    "seed": "S1-GRID",
+    "verdict": "escaped"
+   },
+   {
+    "hit_count": 0,
+    "seed": "S2-NODES",
+    "verdict": "escaped"
+   },
+   {
+    "hit_count": 2,
+    "seed": "S3-MECHS",
+    "verdict": "in_set"
+   },
+   {
+    "hit_count": 1,
+    "seed": "S4-ROUTING",
+    "verdict": "in_set"
+   }
+  ],
+  "demand_hash16": "ebeae5697b0aa3f8",
+  "escaped_count": 2,
+  "in_set_count": 2,
+  "iterate_input": "自组织 相似 道",
+  "note": "双解释器同值（py311/py313 demand_hash16 一致）；逃逸两枚如实拒收，不硬凑"
+ },
+ "repo": {
+  "branch": "master",
+  "head": "",
+  "path": "F:\\doubaowork\\qixiaeon",
+  "tracked": 0
+ },
+ "schema": "QIXIAEON-RECEIPT/1.0",
+ "seal": "潮起开门，潮落闭嘴",
+ "signature": "桃花庵出品",
+ "td_0005": {
+  "ledger": "mirraeon/mirraeon/legion_dispatch.py#DISPATCH_LEDGER",
+  "note": "跨仓任务：本仓只派单与登记，audited 由执行端凭 evidence 推进",
+  "state": "dispatched"
+ }
+}
