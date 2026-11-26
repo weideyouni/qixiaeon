@@ -52,8 +52,16 @@
  "project_cn": "启曦纪元（分形式生成骨架·迭代规则+种子集）",
  "repo": {
   "branch": "master",
-  "commits": [],
-  "head": "",
+  "commits": [
+   {
+    "sha": "d299ecda9052e80ea3a7621ffefd0389c2f1a7b9",
+    "subject": "QX-V1 step1: 启曦纪元建仓（四件+投喂包+仓脚手架，ring25 分形式生成骨架）",
+    "date": "2026-11-26T12:23:34+08:00",
+    "files": 11,
+    "note": "首笔即收口（无二次提交）；head 为本地代码快照，远端 HEAD 以 ls-remote 为准"
+   }
+  ],
+  "head": "d299ecda9052e80ea3a7621ffefd0389c2f1a7b9",
   "kind": "独立 git 仓（standalone）——不嵌套于 holoaeon/netaeon/mirraeon",
   "open_source": "观阅（public 只读，许看不许分发；非开源授权）",
   "path": "F:\\doubaowork\\qixiaeon",
@@ -61,8 +69,8 @@
    "gitee": "https://gitee.com/weideyouni/qixiaeon.git",
    "github": "https://github.com/weideyouni/qixiaeon.git"
   },
-  "remote_note": "head 为本地代码快照，远端 HEAD 以 ls-remote 为准",
-  "tracked_files": 0
+  "remote_note": "head 为本地代码快照（d299ecd）；实时 HEAD 以 git log -1 为准，远端 HEAD 以 ls-remote 为准",
+  "tracked_files": 11
  },
  "ring": 25,
  "ring25_semantics": {
